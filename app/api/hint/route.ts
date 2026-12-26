@@ -39,5 +39,7 @@ export async function POST(req: Request) {
   const text = out.text.replace(/[*_`#$]/g, "").replace(/\s+/g, " ").trim();
   let blocked: string | null;
   try { blocked = screen(text, c, tier); } catch { blocked = "không kiểm tra được"; }
+  // Chỉ khi chạy ở máy: ghi bản gốc của tin bị chặn để đội đọc lại bộ lọc.
+  if (blocked && process.env.NODE_ENV === "development") console.info(`[hint] chặn vì ${blocked}: ${text}`);
   return Response.json(blocked ? { text: base, source: "template", blocked } : { text, source: out.provider });
 }
