@@ -45,7 +45,7 @@ export default function Home() {
       <section className="loops">
         <h2>Hai vòng lặp nối với nhau qua học sinh</h2>
         <div className="loop-row">
-          <div data-c="teal"><h3>Tự sửa cùng AI</h3><p>Mỗi lượt là một câu hỏi gợi mở. Bộ đại số chặn mọi tin nhắn lộ đáp án trước khi em đọc được.</p><p className="stop">Dừng khi sửa đúng, hoặc sau 3 gợi ý.</p></div>
+          <div data-c="teal"><h3>Tự sửa cùng AI</h3><p>Mỗi lượt là một câu hỏi gợi mở. Bộ đại số kiểm tra từng tin nhắn của AI trước khi em đọc được.</p><p className="stop">Dừng khi sửa đúng, hoặc sau 3 gợi ý.</p></div>
           <div data-c="blue"><h3>Học sinh</h3><p>Làm trên giấy như mọi ngày, quét mã QR khi cần sửa bài. Không cần tài khoản.</p></div>
           <div data-c="amber"><h3>Quiz và kiểm tra</h3><p>Đề mới, làm khi không có AI. Thầy cô nhập kết quả, máy chấm ngay.</p><p className="stop">Dừng khi đúng 2 câu liên tiếp. Sau 3 vòng thì thầy cô kèm trực tiếp.</p></div>
         </div>

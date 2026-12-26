@@ -43,3 +43,16 @@ Không có key nào thì trang vẫn chạy: chẩn đoán, dự đoán, kết l
 npm test
 npm run dev
 ```
+
+### Thử với model thật
+
+Cần `OPENROUTER_API_KEY` trong `.env.local` và `npm run dev` đang chạy ở cửa sổ khác.
+
+1. Đặt ảnh vào `thu-model/` (thư mục này không được commit): `bai1.jpg`, `bai2.jpg`… Chỉ dùng bài do người từ 18 tuổi viết, không ghi tên, vì ảnh được gửi tới dịch vụ model.
+2. Mỗi ảnh kèm một file cùng tên đuôi `.txt`: dòng đầu là đề, các dòng sau chép đúng những gì viết trên giấy, kể cả lỗi.
+3. Chạy trên macOS:
+
+```bash
+npm run thu -- anh     # so từng dòng máy đọc với giấy, báo nếu model sửa hộ lỗi
+npm run thu -- goi-y   # 5 lượt gợi ý trên HS-07, có lượt xin đáp án
+```

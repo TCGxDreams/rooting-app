@@ -10,7 +10,7 @@ import { providerName, useStatus } from "@/components/Header";
 export default function Moi() {
   const { add } = useStore(), go = useRouter(), st = useStatus();
   const [bmp, setBmp] = useState<ImageBitmap | null>(null), [mask, setMask] = useState(12), [busy, setBusy] = useState(false), [err, setErr] = useState("");
-  const [p, setP] = useState(""), [l, setL] = useState(["", ""]);
+  const [p, setP] = useState(""), [l, setL] = useState(["", ""]), [unsure, setUnsure] = useState<number[]>([]);
   const cv = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = cv.current; if (!c || !bmp) return;
@@ -27,7 +27,7 @@ export default function Moi() {
       const res = await fetch("/api/read", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: cv.current!.toDataURL("image/jpeg", 0.85) }) });
       const j = await res.json();
       if (!res.ok) throw new Error(j.error === "no_provider" ? "Chưa nối model đọc ảnh. Nhập tay các dòng bên cạnh để chấm tiếp." : j.error);
-      setP(j.problem); setL([...j.lines, ""]);
+      setP(j.problem); setL([...j.lines, ""]); setUnsure(j.unsure ?? []);
     } catch (e) { setErr((e as Error).message || "Mất kết nối. Thử lại."); }
     setBusy(false);
   };
@@ -50,8 +50,9 @@ export default function Moi() {
         </section>
         <section className="editor">
           <h2>Các dòng trong bài</h2>
+          {unsure.length > 0 && <p className="alert" role="status">Máy đọc chưa chắc {unsure.map((i) => `dòng ${i + 1}`).join(", ")}. Thầy cô so lại với ảnh trước khi tìm dòng sai.</p>}
           <label>Đề<MathInput label="Đề" placeholder="(x + 3)² = x² + 4x + 13" value={p} onChange={setP} /></label>
-          {l.map((x, i) => <label key={i}>Dòng {i + 1}<MathInput label={`Dòng ${i + 1}`} value={x} onChange={(t) => { const c = l.map((y, j) => (j === i ? t : y)); if (i === l.length - 1 && t && c.length < 14) c.push(""); setL(c); }} /></label>)}
+          {l.map((x, i) => <label key={i} data-unsure={unsure.includes(i) || undefined}>Dòng {i + 1}<MathInput label={`Dòng ${i + 1}`} value={x} note={unsure.includes(i) ? "Máy chưa chắc dòng này. Sửa lại nếu khác ảnh, giữ nguyên lỗi của em." : undefined} onChange={(t) => { const c = l.map((y, j) => (j === i ? t : y)); if (i === l.length - 1 && t && c.length < 14) c.push(""); setL(c); }} /></label>)}
           {err2 && <p className="field-note">{err2}</p>}
           <p className="fine">Chép đúng những gì em viết, kể cả chỗ sai. Bản demo đọc được đại số một ẩn lớp 8–9: khai triển, rút gọn và phương trình.</p>
           <button className="btn" disabled={!p.trim() || !lines.length || !!err2} onClick={save}>Tìm dòng sai</button>

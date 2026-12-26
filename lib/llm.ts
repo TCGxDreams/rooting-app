@@ -47,7 +47,8 @@ export async function chat(messages: Msg[], o: { vision?: boolean; maxTokens?: n
         if (!res.ok) { console.error(`[llm] ${c.id} HTTP ${res.status}`); continue; }
         const data = await res.json();
         const text = String(data?.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
-        if (text) return { text, provider: c.id };
+        // Danh sách dự phòng nhiều model, nên ghi lại model nào thật sự trả lời.
+        if (text) { console.info(`[llm] ${c.id}: ${data?.model ?? ms[0]}`); return { text, provider: c.id }; }
       } catch (e) { console.error(`[llm] ${c.id}: ${(e as Error).name}`); }
     }
   }

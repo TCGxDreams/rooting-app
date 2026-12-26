@@ -147,7 +147,7 @@ input[type=radio],input[type=range]{accent-color:var(--teal)}input[type=radio]{w
 .mi input:focus{outline:3px solid #bfe0de;border-color:var(--teal)}.mi input[aria-invalid=true]{border-color:var(--amber-l)}
 .keys{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.keys button{min-width:42px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--wash);cursor:pointer;font-family:var(--math);font-size:1.08rem}.keys button:hover{background:var(--teal-s)}
 .field-note{color:var(--amber);font-size:.92rem;margin-top:4px}
-.editor{display:grid;gap:12px;align-content:start}.editor label{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start;font-weight:500;line-height:48px}.editor .mi{line-height:1.5}.editor .btn{justify-self:start}
+.editor{display:grid;gap:12px;align-content:start}.editor label{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start;font-weight:500;line-height:48px}.editor .mi{line-height:1.5}.editor .btn{justify-self:start}.editor label[data-unsure] input{border-color:var(--amber-l);background:var(--amber-s)}
 .upload{display:grid;gap:14px}.upload canvas{width:100%;border:1px solid var(--line);border-radius:6px}
 .drop{display:grid;place-content:center;justify-items:center;gap:4px;min-height:240px;border:2px dashed #9dbebd;border-radius:12px;background:var(--wash);cursor:pointer;text-align:center}.drop:hover{background:var(--teal-s)}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within{outline:3px solid #6fb3b3}.drop strong{color:var(--teal);font-size:1.1rem}.drop span{color:var(--ink2)}
 .mask{display:grid;gap:4px;font-size:.93rem}.mask input{width:100%}

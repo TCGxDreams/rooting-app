@@ -1,4 +1,5 @@
 import { chat, limited, parseJson, status } from "@/lib/llm";
+import { cleanRead } from "@/lib/read";
 export const maxDuration = 45;
 
 const SYSTEM = `You transcribe one photo of a Vietnamese grade 8-9 student's handwritten algebra work. You are a transcriber only.
@@ -22,8 +23,7 @@ export async function POST(req: Request) {
   ], { vision: true, maxTokens: 2500, budgetMs: 40000 });
   const j = out && parseJson(out.text) as { problem?: unknown; lines?: unknown; unsure?: unknown } | null;
   if (!out || !j) return Response.json({ error: "Model chưa đọc được ảnh này. Thử lại hoặc nhập tay từng dòng." }, { status: 502 });
-  const str = (v: unknown) => String(v ?? "").replace(/[$\\]/g, "").replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³").replace(/-/g, "−").slice(0, 160).trim();
-  const problem = str(j.problem), lines = (Array.isArray(j.lines) ? j.lines : []).map(str).filter(Boolean).slice(0, 14);
+  const { problem, lines, unsure } = cleanRead(j);
   if (!problem) return Response.json({ error: "Không thấy bài đại số nào trong ảnh. Chụp gần và đủ sáng hơn, hoặc nhập tay." }, { status: 422 });
-  return Response.json({ problem, lines, unsure: (Array.isArray(j.unsure) ? j.unsure : []).filter((n) => Number.isInteger(n)), source: out.provider });
+  return Response.json({ problem, lines, unsure, source: out.provider });
 }
