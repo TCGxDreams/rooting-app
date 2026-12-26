@@ -53,7 +53,7 @@ export const verdictLabel = (v: Verdict | null) => (!v ? "Chờ kiểm chứng" 
 export function Badge({ v }: { v: Verdict | null }) { return <span className="badge" data-v={v?.kind ?? "none"}>{verdictLabel(v)}</span>; }
 
 /** Ô nhập công thức với hàng ký hiệu hay dùng. */
-export function MathInput({ value, onChange, onEnter, label, placeholder, invalid, autoFocus }: { value: string; onChange: (s: string) => void; onEnter?: () => void; label: string; placeholder?: string; invalid?: string; autoFocus?: boolean }) {
+export function MathInput({ value, onChange, onEnter, label, placeholder, invalid, note, autoFocus }: { value: string; onChange: (s: string) => void; onEnter?: () => void; label: string; placeholder?: string; invalid?: string; note?: string; autoFocus?: boolean }) {
   const ref = useRef<HTMLInputElement>(null);
   const [focus, setFocus] = useState(false);
   // Thu hàng phím sau một nhịp, để cú bấm vào nút bên dưới không bị trượt khi bố cục dịch lên.
@@ -70,6 +70,7 @@ export function MathInput({ value, onChange, onEnter, label, placeholder, invali
         onChange={(e) => onChange(e.target.value.replace(/\^2/g, "²").replace(/\^3/g, "³"))} onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); onEnter?.(); } }} />
       {focus && <div className="keys">{["x", "²", "(", ")", "+", "−", "=", " hoặc "].map((k) => <button type="button" key={k} onMouseDown={(e) => e.preventDefault()} onClick={() => put(k)}>{k.trim()}</button>)}</div>}
       {invalid && <p className="field-note">{invalid}</p>}
+      {note && <p className="field-note">{note}</p>}
     </div>
   );
 }
