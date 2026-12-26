@@ -25,7 +25,7 @@ Thêm key ở Project Settings → Environment Variables, sau đó **deploy lạ
 | `VNPTAI_API_KEY`, `VNPTAI_BASE_URL`, `VNPTAI_MODEL` | Đủ cả ba thì ROOTING dùng VNPT AI trước. Dịch vụ phải theo chuẩn `chat/completions`; `VNPTAI_BASE_URL` là phần đứng trước `/chat/completions`. |
 | `VNPTAI_VISION_MODEL` | Model VNPT đọc được ảnh, nếu có. |
 | `OPENROUTER_API_KEY` | Dự phòng. Mặc định chỉ gọi model miễn phí. |
-| `OPENROUTER_MODEL`, `OPENROUTER_VISION_MODEL` | Đổi model, tối đa 3, cách nhau bằng dấu phẩy. |
+| `OPENROUTER_MODEL`, `OPENROUTER_VISION_MODEL` | Model gọi trước, cách nhau bằng dấu phẩy. Danh sách miễn phí mặc định vẫn là dự phòng. |
 
 Không có key nào thì trang vẫn chạy: chẩn đoán, dự đoán, kết luận, quiz và gợi ý có sẵn đều do bộ kiểm chứng tính. Chỉ đọc ảnh và lời gợi ý tự nhiên của AI là cần model.
 
