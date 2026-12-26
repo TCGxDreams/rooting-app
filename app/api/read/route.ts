@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   const out = await chat([
     { role: "system", content: SYSTEM },
     { role: "user", content: [{ type: "text", text: "Transcribe this student's work." }, { type: "image_url", image_url: { url: image } }] },
-  ], { vision: true, maxTokens: 2500, budgetMs: 40000 });
+  ], { vision: true, maxTokens: 2500, budgetMs: 40000, gapMs: 8000, accept: (t) => parseJson(t) !== null });
   const j = out && parseJson(out.text) as { problem?: unknown; lines?: unknown; unsure?: unknown } | null;
   if (!out || !j) return Response.json({ error: "Model chưa đọc được ảnh này. Thử lại hoặc nhập tay từng dòng." }, { status: 502 });
   const { problem, lines, unsure } = cleanRead(j);
