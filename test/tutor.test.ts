@@ -27,3 +27,53 @@ test("tính nhầm khi cả hai vế đổi thì không so từng vế", () => {
   const x: FixContext = { problem: c.problem, lastGood: "x² + 6x + 9 = x² + 4x + 13", wrongLine: "2x = 5", rule: null };
   for (const t of [1, 2, 3]) { assert.doesNotMatch(template(x, t), /x = 1/); assert.equal(screen(template(x, t), x, t), null); }
 });
+test("chặn đáp án nói bằng lời", () => {
+  const bad = [
+    "Em còn thiếu số hạng 6x ở giữa, em thấy chưa?",
+    "Số hạng giữa là hai lần ba x, tức sáu x, đúng không?",
+    "Nghiệm là số 2, em thử lại nhé?",
+    "Kết quả bằng hai phải không em?",
+    "x bằng 2 đúng không?",
+    "Hai ô dấu hỏi đều là 3x đúng không?",
+    "Phải cộng thêm 6x vào vế trái chứ?",
+    // Các biến thể gần với bảy câu trên
+    "Số hạng giữa là hai lần ba x đúng không?",
+    "Em thiếu sáu x phải không?",
+    "Em thiếu 6.x phải không?",
+    "Em thiếu 6 nhân với x phải không?",
+    "Em thiếu \\(6 \\cdot x\\) phải không?",
+    "Phương trình có nghiệm 2 đúng không?",
+    "Nghiệm của phương trình này là hai, em thấy chưa?",
+    "Số 2 là nghiệm đúng không em?",
+    "Em thử thay số 2 vào đề xem sao?",
+    "Hai x bằng bốn phải không em?",
+    "ĐÁP ÁN LÀ HAI nhé em?",
+    "Em thử với số 2 xem?",
+    "Em quên hai lần tích của x và 3 à?",
+    "Nghiệm lớn hơn 1 là 2 phải không?",
+    "x nhận giá trị 2 đúng không?",
+    "Em thiếu 6 ẩn x đúng không?",
+    "Số cần tìm là 2 đúng không?",
+  ];
+  for (const b of bad) assert.ok(screen(b, c, 1), b);
+});
+test("chặn nghiệm âm, phân số và số lớn viết bằng chữ", () => {
+  const at = (problem: string, wrongLine: string, rule: FixContext["rule"] = null): FixContext => ({ problem, lastGood: problem, wrongLine, rule });
+  assert.ok(screen("x bằng âm ba đúng không?", at("2x = −6", "x = −8", "L4"), 1));
+  assert.ok(screen("Kết quả là bảy phần hai phải không?", at("2x = 7", "x = 5", "L4"), 1));
+  assert.ok(screen("Kết quả là ba rưỡi phải không?", at("2x = 7", "x = 5", "L4"), 1));
+  assert.ok(screen("Em còn thiếu x bằng không đúng không?", at("x² = 3x", "x = 3", "N1"), 1));
+  assert.ok(screen("Số hạng giữa là hai mươi tư x phải không?", at("(3x − 4)²", "9x² + 16", "S1"), 1));
+});
+test("chặn lộ dấu và lộ tích của ngoặc bậc nhất", () => {
+  const p = "4(x − 2) − 2(x − 5) = 10", l2: FixContext = { problem: p, lastGood: p, wrongLine: "4x − 8 − 2x − 10 = 10", rule: "L2" };
+  assert.ok(screen("Chỗ này phải là cộng 10 chứ?", l2, 1));
+  assert.ok(screen("Bỏ ngoặc ra −2x + 10 đúng không?", l2, 1));
+  assert.equal(screen("Trước ngoặc là dấu trừ, vậy số 10 mang dấu gì?", l2, 1), null);
+  const l1: FixContext = { problem: "3(x + 4) = 18", lastGood: "3(x + 4) = 18", wrongLine: "3x + 4 = 18", rule: "L1" };
+  assert.ok(screen("Ba nhân bốn là mười hai, đúng không?", l1, 1));
+});
+test("câu gợi mở có số viết bằng chữ vẫn qua", () => {
+  for (const g of ["Em thử x bằng một vào hai dòng, hai kết quả có bằng nhau không?", "Hai vế có bằng nhau không em?", "Em nhân hai ngoặc với nhau thì được mấy tích?", "Em thử tính lại hai vế khi x = 1 nhé?"])
+    assert.equal(screen(g, c, 1), null, g);
+});
